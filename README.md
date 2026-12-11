@@ -25,3 +25,22 @@ Remova da pasta `mods` o `edotensei-1.1.0.jar` (Edo Tensei antigo) e qualquer JA
 O Uchiha Ultimate já contém o Edo Tensei completo (Hashirama, Tobirama, Hiruzen, **Madara** e **Shisui**, seringa, papel e pergaminho)
 com o mesmo ID `edotensei`; deixar os dois causa o erro "Found duplicate mods".
 Madara e Shisui agora não largam o implante direto ao morrer: os olhos deles só saem pela Extração de Olhos.
+
+
+## Correção do crash do renderizador do Obito
+
+O registro do renderer agora usa diretamente `UuRegistry.OBITO_NPC.get()` com o tipo
+genérico `EntityType<ObitoNpcEntity>`. Foi removida a busca manual em
+`ForgeRegistries.ENTITY_TYPES` seguida de cast não verificado. Essa busca/cast
+podia associar `ObitoNpcRenderer` a uma entidade que não era Obito (o crash
+report mostrou `minecraft:pig`, nome `Porco`), causando `ClassCastException`
+em `ObitoNpcModel.getModelResource`.
+
+Se o registro do NPC não estiver disponível, o código agora registra um erro
+e não associa o renderer a outra entidade. A dependência de compilação GeckoLib
+também foi alinhada à versão 4.8.4 do ambiente informado.
+
+**Validação:** a alteração foi revisada estaticamente. Este ambiente não possui
+Gradle instalado e não foi possível executar `gradle clean build`; portanto,
+a compilação e o teste dentro do Minecraft ainda precisam ser confirmados no
+GitHub Actions e no jogo.
