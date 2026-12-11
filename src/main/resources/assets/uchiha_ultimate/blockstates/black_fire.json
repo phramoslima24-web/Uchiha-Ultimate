@@ -1,8 +1,0 @@
-{
-  "variants": {
-    "": [
-      { "model": "uchiha_ultimate:block/black_fire_floor0" },
-      { "model": "uchiha_ultimate:block/black_fire_floor1" }
-    ]
-  }
-}

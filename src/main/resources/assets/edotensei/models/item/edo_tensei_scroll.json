@@ -1,4 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": { "layer0": "edotensei:block/edo_tensei_scroll" }
-}
