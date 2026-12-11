@@ -7,9 +7,9 @@ import net.mcreator.narutoto.network.NarutotoModVariables.PlayerVariables;
 /** Kamui so e liberado depois do desbloqueio permanente do Mangekyou Eterno. */
 public final class KamuiRules {
     private KamuiRules() {}
-    private static final Map<PlayerVariables, Boolean> EMS = new WeakHashMap<>();
+    private static final Map<Object, Boolean> EMS = new WeakHashMap<>();
 
-    public static synchronized void update(PlayerVariables vars, boolean unlocked) {
+    public static synchronized void update(Object vars, boolean unlocked) {
         if (vars != null) EMS.put(vars, unlocked);
     }
     private static synchronized boolean hasEms(PlayerVariables vars) {
