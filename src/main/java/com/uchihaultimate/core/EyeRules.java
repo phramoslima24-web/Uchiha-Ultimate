@@ -3,7 +3,7 @@ package com.uchihaultimate.core;
 import com.uchihaultimate.eyes.Eye;
 import com.uchihaultimate.eyes.EyeSide;
 import com.uchihaultimate.eyes.EyeType;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 /**
  * Regras PURAS (sem Minecraft) sobre {@link EyeData}: sorteio, Eterno, Rinne Sharingan, cura da cegueira.
@@ -13,7 +13,7 @@ public final class EyeRules {
     private EyeRules() {}
 
     /** Sorteio do primeiro despertar: exatamente 20% para cada um dos cinco (indice uniforme em 0..4). */
-    public static String draw(Random random) {
+    public static String draw(RandomSource random) {
         return Owners.LOTTERY.get(random.nextInt(Owners.LOTTERY.size()));
     }
 
@@ -21,7 +21,7 @@ public final class EyeRules {
      * Registra o resultado do primeiro despertar. NUNCA sobrescreve um resultado ja registrado.
      * @return o resultado vigente (o novo, se acabou de sortear; o antigo, se ja existia)
      */
-    public static String ensureAwakened(EyeData data, Random random) {
+    public static String ensureAwakened(EyeData data, RandomSource random) {
         if (data.awakened && !data.awakenedOwner.isEmpty()) return data.awakenedOwner;
         String result = draw(random);
         data.awakened = true;
