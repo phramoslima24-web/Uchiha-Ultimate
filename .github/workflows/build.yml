@@ -1,4 +1,4 @@
-name: build-jar
+name: Build Uchiha Ultimate
 
 on:
   push:
@@ -12,30 +12,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      # O projeto nao inclui gradlew; o Gradle 8.8 e instalado pela action (igual aos addons originais).
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+          cache: gradle
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
-
-      # Nenhum arquivo do computador do autor e necessario: Forge e GeckoLib vem dos repositorios Maven publicos e o
-      # Narutoto e acessado so por reflexao em tempo de execucao (nao e dependencia de compilacao).
-      - name: Build mod JAR
-        run: gradle --no-daemon build
-
-      - name: Upload JAR
-        uses: actions/upload-artifact@v4
+      - name: Verificar JAR do Narutoto
+        run: test -f libs/narutoto-0_4_1-forge.jar || { echo "::error::Falta libs/narutoto-0_4_1-forge.jar"; exit 1; }
+      - name: Compilar
+        run: gradle --no-daemon clean build --stacktrace
+      - uses: actions/upload-artifact@v4
         with:
-          name: uchiha-ultimate-jar
+          name: uchiha-ultimate
           path: build/libs/*.jar
           if-no-files-found: error
-          retention-days: 14

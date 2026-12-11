@@ -2,38 +2,87 @@ modLoader="javafml"
 loaderVersion="[47,)"
 license="MIT"
 
+# Este JAR contem tres mods: o nucleo "uchiha_ultimate" e as versoes integradas do addon
+# Extracao de Olhos ("edotensei") e do addon Mangekyou ("narutoto_mangekyou").
+# REMOVA da pasta mods os JARs antigos desses addons e dos addons do Obito.
+
 [[mods]]
 modId="uchiha_ultimate"
-version="${file.jarVersion}"
+version="1.0.0"
 displayName="Uchiha Ultimate"
-description='''
-Uchiha Ultimate - addon independente para o Narutoto 0.4.1. Sistema central de olhos (esquerdo/direito, historico, Mangekyou aleatorio, Mangekyou Eterno, Rinnegan e Rinne Sharingan), extracao e transplante de olhos, olhos mistos e as habilidades do Mangekyou (Izanagi, Izanami, Susanoo, Amaterasu...). Oferece uma API estavel para os proximos addons.
-'''
+description='''Integracao Narutoto + Extracao de Olhos + Mangekyou + Obito (Kamui, NPC, Amaterasu).'''
+
+[[mods]]
+modId="edotensei"
+version="1.5.0"
+displayName="Extração de Olhos (Uchiha Ultimate)"
+description='''Extracao e transplante de olhos (Dojutsus), Hokages do Edo Tensei e sistema central de olhos do Uchiha Ultimate.'''
+
+[[mods]]
+modId="narutoto_mangekyou"
+version="3.0.0"
+displayName="Narutoto - Mangekyou (Uchiha Ultimate)"
+description='''Implantes e habilidades dos Mangekyous, Rinne Sharingan e Amaterasu.'''
 
 [[dependencies.uchiha_ultimate]]
-    modId="forge"
-    mandatory=true
-    versionRange="[47,)"
-    ordering="NONE"
-    side="BOTH"
-
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
 [[dependencies.uchiha_ultimate]]
-    modId="minecraft"
-    mandatory=true
-    versionRange="[1.20.1,1.21)"
-    ordering="NONE"
-    side="BOTH"
-
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
 [[dependencies.uchiha_ultimate]]
-    modId="narutoto"
-    mandatory=true
-    versionRange="[0.4.1,)"
-    ordering="AFTER"
-    side="BOTH"
+modId="narutoto"
+mandatory=true
+versionRange="[0.4.1,)"
+ordering="AFTER"
+side="BOTH"
 
-[[dependencies.uchiha_ultimate]]
-    modId="geckolib"
-    mandatory=true
-    versionRange="[4.2,)"
-    ordering="NONE"
-    side="BOTH"
+[[dependencies.edotensei]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.edotensei]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.edotensei]]
+modId="narutoto"
+mandatory=true
+versionRange="[0.4.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.narutoto_mangekyou]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.narutoto_mangekyou]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.narutoto_mangekyou]]
+modId="narutoto"
+mandatory=true
+versionRange="[0.4.1,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.narutoto_mangekyou]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.2,)"
+ordering="NONE"
+side="BOTH"
