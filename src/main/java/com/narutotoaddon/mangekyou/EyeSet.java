@@ -13,8 +13,8 @@ import java.util.Set;
 public final class EyeSet {
     private EyeSet() {}
 
-    /** Quem entra no sorteio do primeiro despertar. O Obito e o Rinne NAO participam. */
-    public static final List<Implant> LOTTERY = List.of(Implant.SASUKE, Implant.MADARA, Implant.ITACHI, Implant.SHISUI);
+    /** Quem entra no sorteio do primeiro despertar. O Rinne Sharingan e uma evolucao final, nao participa. */
+    public static final List<Implant> LOTTERY = List.of(Implant.MADARA, Implant.ITACHI, Implant.SHISUI, Implant.SASUKE, Implant.OBITO);
 
     /** Le a lista salva ("itachi,sasuke"), sem repetidos e ignorando ids desconhecidos. Mantem a ordem de implante. */
     public static List<Implant> parse(String csv) {
@@ -44,26 +44,33 @@ public final class EyeSet {
         return true;
     }
 
-    /** Sorteio uniforme entre Sasuke, Madara, Itachi e Shisui. */
+    /** Sorteio uniforme entre os cinco Mangekyous. */
     public static Implant draw(Random rnd) {
         return LOTTERY.get(rnd.nextInt(LOTTERY.size()));
     }
 
-    /** Kamui do Narutoto: disponivel para TODO usuario de Mangekyou (e Rinne), nao so para o Obito. */
-    public static final List<Ability> KAMUI = List.of(Ability.KAMUI_INTANGIBLE, Ability.KAMUI_TRANSFER_PART);
+    /** Habilidades Kamui: disponiveis para EMS e para o Mangekyou original do Obito. */
+    public static final List<Ability> KAMUI = List.of(Ability.KAMUI_INTANGIBLE, Ability.KAMUI_TRANSFER_PART, Ability.KAMUI_TRANSFER_WHOLE);
 
     /** Uniao dos jutsus de todos os olhos, sem duplicados e na ordem em que os olhos foram obtidos. */
     public static List<Ability> abilities(List<Implant> eyes) {
+        return abilities(eyes, false);
+    }
+
+    /** Kamui so entra na lista quando o jogador ja desbloqueou o EMS. */
+    public static List<Ability> abilities(List<Implant> eyes, boolean eternalUnlocked) {
         Set<Ability> out = new LinkedHashSet<>();
-        for (Implant i : eyes) {
-            for (Ability a : i.abilities) out.add(a);
-        }
-        if (!eyes.isEmpty()) out.addAll(KAMUI); // Kamui para qualquer Mangekyou
+        for (Implant i : eyes) for (Ability a : i.abilities) out.add(a);
+        if (eternalUnlocked && !eyes.isEmpty()) out.addAll(KAMUI);
         return new ArrayList<>(out);
     }
 
     public static boolean allows(List<Implant> eyes, Ability a) {
-        if (!eyes.isEmpty() && KAMUI.contains(a)) return true;
+        return allows(eyes, a, false);
+    }
+
+    public static boolean allows(List<Implant> eyes, Ability a, boolean eternalUnlocked) {
+        if (eternalUnlocked && !eyes.isEmpty() && KAMUI.contains(a)) return true;
         for (Implant i : eyes) if (i.allows(a)) return true;
         return false;
     }

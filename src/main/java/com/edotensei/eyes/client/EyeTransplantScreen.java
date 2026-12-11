@@ -8,6 +8,7 @@ import com.edotensei.eyes.EyeType;
 import com.edotensei.eyes.PlayerEyes;
 import com.edotensei.network.InstallEyePacket;
 import com.edotensei.network.ModNetwork;
+import com.narutotoaddon.mangekyou.ClientState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -19,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 /** Interface de transplante: mostra os dois olhos e permite instalar/substituir o olho segurado. */
 public class EyeTransplantScreen extends Screen {
     private static final int W = 300;
-    private static final int H = 190;
+    private static final int H = 258;
 
     private final InteractionHand hand;
     private final Eye held;
@@ -93,7 +94,21 @@ public class EyeTransplantScreen extends Screen {
             EyePainter.drawEye(g, cx, cy, 26, 16, eye.type);
             g.drawCenteredString(font, Component.translatable("eye_side.edotensei." + side.id), cx, top + 68, 0xFFE6D2D2);
             g.drawCenteredString(font, Component.translatable("eye.edotensei." + eye.type.id), cx, top + 124, 0xFFB89898);
+            String origin = eye.owner == null || eye.owner.isBlank() ? "—" : Component.translatable("owner.edotensei." + eye.owner).getString();
+            g.drawCenteredString(font, Component.literal("Origem: " + origin), cx, top + 139, 0xFFD8C4C4);
+            String evolution = eye.type.family == EyeType.Family.SHARINGAN
+                    ? "Evolução: " + eye.type.level + "/4" : "Evolução: —";
+            g.drawCenteredString(font, Component.literal(evolution), cx, top + 151, 0xFFD8C4C4);
+            int blindMask = ClientState.blind(minecraft.player.getUUID());
+            boolean blind = side == EyeSide.LEFT ? (blindMask & 1) != 0 : (blindMask & 2) != 0;
+            String vision = eye.type == EyeType.REMOVED ? "Visão: ausente" : blind ? "Visão: cegueira" : "Visão: normal";
+            g.drawCenteredString(font, Component.literal(vision), cx, top + 163, 0xFFD8C4C4);
         }
+        String history = eyes.everEyes == null || eyes.everEyes.isBlank() ? "Histórico: —" : "Histórico: " + eyes.everEyes;
+        g.drawCenteredString(font, Component.literal(history), left + W / 2, top + 190, 0xFFE0CACA);
+        String collection = eyes.mangekyouCollection == null || eyes.mangekyouCollection.isBlank()
+                ? "Coleção: —" : "Coleção: " + eyes.mangekyouCollection;
+        g.drawCenteredString(font, Component.literal(collection), left + W / 2, top + 204, 0xFFE0CACA);
         super.render(g, mouseX, mouseY, partialTick);
     }
 }

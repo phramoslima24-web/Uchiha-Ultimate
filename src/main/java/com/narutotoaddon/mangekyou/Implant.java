@@ -11,8 +11,8 @@ public enum Implant {
     // Sasuke: Susanoo original do Narutoto (intacto) + Amaterasu. Sem Izanagi/Izanami, entao nao cega.
     SASUKE("sasuke", Ability.NOVO_AMATERASU),
     RINNE("rinne", Ability.MUGEN_TSUKUYOMI, Ability.SHINJU_ROOTS, Ability.AMENOMINAKA),
-    // Kamui vale para todos os Mangekyous (EyeSet.KAMUI). Bola de Fogo e Mokusatsu Shibari sao os jutsus reais do Narutoto.
-    OBITO("obito", Ability.KAMUI_INTANGIBLE, Ability.KAMUI_TRANSFER_PART, Ability.FIREBALL, Ability.MOKUSATSU_SHIBARI,
+    // Kamui e concedido pelo sistema central somente depois do EMS; Obito mantem seus outros poderes.
+    OBITO("obito", Ability.FIREBALL, Ability.MOKUSATSU_SHIBARI,
             Ability.MODE_TOBI, Ability.MODE_WAR, Ability.MODE_JINCHUURIKI, Ability.TRUTH_SEEKING_BALLS);
 
     public final String id;

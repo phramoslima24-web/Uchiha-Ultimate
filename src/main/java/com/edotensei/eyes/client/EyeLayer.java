@@ -33,7 +33,7 @@ public class EyeLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abst
     private static final ResourceLocation MANGEKYO_OBITO = new ResourceLocation("narutoto", "textures/entities/mangekyou_obito.png");
     private static final ResourceLocation ETERNAL = new ResourceLocation("narutoto", "textures/entities/eternal_sasuke.png");
     private static final ResourceLocation RINNEGAN = new ResourceLocation("narutoto", "textures/entities/rinnegan2.png");
-    private static final ResourceLocation SOCKET = new ResourceLocation("edotensei", "textures/entity/eye_socket.png");
+    private static final ResourceLocation SOCKET = new ResourceLocation("uchiha_ultimate", "textures/entity/eye_socket.png");
 
     // Texturas do addon Mangekyou: recortes so dos olhos (154x95 da textura 1500x1500 do Narutoto), mesma geometria dele
     private static final float STRIP_HALF = 2.1F;
@@ -113,6 +113,10 @@ public class EyeLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abst
     /** Textura a desenhar para um olho, ou null para manter o olho original da skin. */
     @Nullable
     private static Tex textureFor(Eye eye, boolean byakuganActive, int form, @Nullable String implant, boolean blind, @Nullable String blindOwner) {
+        // O implante final Rinne Sharingan substitui visualmente qualquer forma Sharingan ativa pela textura vermelha.
+        if ("rinne".equals(implant) && eye.type.family == EyeType.Family.SHARINGAN) {
+            return new Tex(new ResourceLocation(MangekyouBridge.MOD_ID, "textures/entity/mangekyou_eyes_rinne.png"), true);
+        }
         switch (eye.type) {
             case REMOVED:
                 return new Tex(SOCKET, false);

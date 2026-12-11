@@ -69,7 +69,7 @@ public final class EdoTargets {
         return h >= MIN_NINJA_HEIGHT && h <= MAX_NINJA_HEIGHT;
     }
 
-    /** Item de outro mod pelo id (ex.: "narutoto_mangekyou:mangekyou_madara"). Vazio se o mod nao estiver instalado. */
+    /** Item de outro mod pelo id (ex.: "uchiha_ultimate:mangekyou_madara"). Vazio se o mod nao estiver instalado. */
     public static ItemStack optionalItem(String id) {
         ResourceLocation rl = ResourceLocation.tryParse(id);
         if (rl == null || !ForgeRegistries.ITEMS.containsKey(rl)) return ItemStack.EMPTY;

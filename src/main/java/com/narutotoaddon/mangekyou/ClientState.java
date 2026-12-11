@@ -59,7 +59,10 @@ public final class ClientState {
 
     /** Jutsus de todos os meus olhos, sem repetir (o servidor valida o uso com a mesma uniao). */
     public static java.util.List<Ability> myAbilities() {
-        return EyeSet.abilities(eyes(self));
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        boolean eternal = mc.player != null && Implants.eternal(mc.player);
+        java.util.List<Implant> owned = eyes(self);
+        return EyeSet.abilities(owned, eternal || owned.contains(Implant.OBITO));
     }
 
     public static Implant mine() {

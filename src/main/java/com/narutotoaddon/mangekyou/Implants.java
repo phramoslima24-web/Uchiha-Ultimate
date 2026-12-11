@@ -51,6 +51,7 @@ public final class Implants {
 
     /** O jogador tem algum olho implantado que concede este jutsu? (habilidades de todos os olhos valem juntas) */
     public static boolean owns(Entity e, Ability a) {
+        if (EyeSet.KAMUI.contains(a)) return !eyes(e).isEmpty() && (eternal(e) || eyes(e).contains(Implant.OBITO));
         return EyeSet.allows(eyes(e), a);
     }
 
@@ -60,7 +61,8 @@ public final class Implants {
 
     /** Jutsus de todos os olhos, sem duplicados. */
     public static List<Ability> abilities(Entity e) {
-        return EyeSet.abilities(eyes(e));
+        List<Implant> owned = eyes(e);
+        return EyeSet.abilities(owned, eternal(e) || owned.contains(Implant.OBITO));
     }
 
     private static void store(ServerPlayer p, List<Implant> eyes, Implant active) {
@@ -191,6 +193,7 @@ public final class Implants {
         if (blindMask(p) != 0) {
             EyeSet.add(eyes, implant); // cura: o olho entra na lista se ainda nao estava
             store(p, eyes, implant);
+            if (implant != Implant.RINNE) recordCentralCollection(p, implant.id);
             restoreSight(p);
             return true;
         }
@@ -199,11 +202,27 @@ public final class Implants {
             return false;
         }
         store(p, eyes, implant); // o olho novo vira o ativo; os anteriores e seus jutsus continuam
+        if (implant != Implant.RINNE) recordCentralCollection(p, implant.id);
         sync(p);
         sound(p, "inject", SoundEvents.PLAYER_LEVELUP, 1.0F);
         p.sendSystemMessage(Component.translatable("msg." + MangekyouAddon.MODID + ".implant_done"));
         grantBar(p);
         return true;
+    }
+
+    private static void recordCentralCollection(ServerPlayer player, String id) {
+        com.edotensei.eyes.PlayerEyes state = com.edotensei.eyes.PlayerEyes.load(player);
+        java.util.LinkedHashSet<String> collection = new java.util.LinkedHashSet<>();
+        if (state.mangekyouCollection != null && !state.mangekyouCollection.isBlank())
+            for (String value : state.mangekyouCollection.split(",")) if (!value.isBlank()) collection.add(value.trim());
+        collection.add(id);
+        state.mangekyouCollection = String.join(",", collection);
+        java.util.LinkedHashSet<String> ever = new java.util.LinkedHashSet<>();
+        if (state.everEyes != null && !state.everEyes.isBlank())
+            for (String value : state.everEyes.split(",")) if (!value.isBlank()) ever.add(value.trim());
+        ever.add(id);
+        state.everEyes = String.join(",", ever);
+        state.save(player);
     }
 
     /** Primeiro despertar do Mangekyou: sorteia Sasuke, Madara, Itachi ou Shisui (uma unica vez, salvo para sempre). */
@@ -213,6 +232,7 @@ public final class Implants {
         List<Implant> eyes = new ArrayList<>();
         EyeSet.add(eyes, drawn);
         store(p, eyes, drawn);
+        recordCentralCollection(p, drawn.id);
         sync(p);
         sound(p, "inject", SoundEvents.PLAYER_LEVELUP, 1.0F);
         p.sendSystemMessage(Component.translatable("msg." + MangekyouAddon.MODID + ".awakened_random",

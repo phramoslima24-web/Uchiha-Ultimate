@@ -6,6 +6,7 @@ import com.edotensei.entity.HokageEntity;
 import com.edotensei.network.EyeProcedurePacket;
 import com.edotensei.network.EyesSyncPacket;
 import com.edotensei.network.ModNetwork;
+import br.com.uchihaultimate.kamui.KamuiRules;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -244,6 +245,7 @@ public final class EyeManager {
         // Consome o item ANTES de devolver o olho antigo (impede duplicacao)
         stack.shrink(1);
         eyes.set(side, incoming);
+        if (incoming.type == EyeType.MANGEKYO || incoming.type == EyeType.ETERNAL) addCollectedMangekyou(eyes, incoming.owner);
         eyes.save(player);
         if (current.type != EyeType.REMOVED) giveOrDrop(player, EyeItems.create(current));
         tryAwakenEternal(player, eyes);
@@ -313,9 +315,13 @@ public final class EyeManager {
      */
     private static String awakeningOwner(ServerPlayer player, PlayerEyes eyes) {
         if (!eyes.mangekyouRolled || eyes.mangekyouOrigin.isEmpty()) {
-            String picked = AWAKENING_OWNERS[player.getRandom().nextInt(AWAKENING_OWNERS.length)];
+            String picked;
+            do { picked = AWAKENING_OWNERS[player.getRandom().nextInt(AWAKENING_OWNERS.length)]; }
+            while (AWAKENING_OWNERS.length > 1 && picked.equals(eyes.previousMangekyouOrigin));
+            eyes.previousMangekyouOrigin = picked;
             eyes.mangekyouRolled = true;
             eyes.mangekyouOrigin = picked;
+            addCollectedMangekyou(eyes, picked);
             eyes.save(player);
             player.sendSystemMessage(Component.translatable("message.edotensei.mangekyou_awakened",
                     Component.translatable("owner.edotensei." + picked)));
@@ -485,6 +491,7 @@ public final class EyeManager {
                 }
             }
         }
+        KamuiRules.update(vars, eyes.eternalUnlocked);
 
         // (2) Evolucao pela tecla de upgrade do Narutoto (Sharingan -> Mangekyou). O Eterno NUNCA vem da forma
         //     ativa: so existe com olhos Eternos (despertados com os olhos do Itachi do mod).
@@ -649,12 +656,27 @@ public final class EyeManager {
      * desperta o Eterno, sem exigir o Mangekyou do Sasuke. A partir dai todo Mangekyou, atual ou futuro, vira Eterno
      * mantendo o dono (e os poderes) originais. Retorna true se despertou.
      */
+    private static void addCollectedMangekyou(PlayerEyes eyes, String owner) {
+        if (owner == null || !List.of(AWAKENING_OWNERS).contains(owner)) return;
+        java.util.LinkedHashSet<String> collected = new java.util.LinkedHashSet<>();
+        if (eyes.mangekyouCollection != null && !eyes.mangekyouCollection.isEmpty())
+            for (String id : eyes.mangekyouCollection.split(",")) if (!id.isBlank()) collected.add(id.trim());
+        collected.add(owner);
+        eyes.mangekyouCollection = String.join(",", collected);
+        java.util.LinkedHashSet<String> ever = new java.util.LinkedHashSet<>();
+        if (eyes.everEyes != null && !eyes.everEyes.isEmpty())
+            for (String id : eyes.everEyes.split(",")) if (!id.isBlank()) ever.add(id.trim());
+        ever.add(owner);
+        eyes.everEyes = String.join(",", ever);
+    }
+
     private static boolean tryAwakenEternal(ServerPlayer player, PlayerEyes eyes) {
         if (eyes.eternalUnlocked) return false; // ja desbloqueado: o enforce converte todo Mangekyou em Eterno
-        if (!isItachiMangekyo(eyes.left) || !isItachiMangekyo(eyes.right)) return false;
-        // O Eterno guarda o dono dos olhos (Itachi): e ele que define a textura e as habilidades do Mangekyou
-        eyes.left = new Eye(EyeType.ETERNAL, "itachi");
-        eyes.right = new Eye(EyeType.ETERNAL, "itachi");
+        String requiredOwner = "itachi".equals(eyes.mangekyouOrigin) ? "madara" : "itachi";
+        if (!isMangekyoOf(eyes.left, requiredOwner) || !isMangekyoOf(eyes.right, requiredOwner)) return false;
+        // O Eterno conserva o personagem exigido pela rota sorteada.
+        eyes.left = new Eye(EyeType.ETERNAL, requiredOwner);
+        eyes.right = new Eye(EyeType.ETERNAL, requiredOwner);
         eyes.eternalUnlocked = true;
         eyes.save(player);
         if (player.level() instanceof ServerLevel level) {
@@ -679,8 +701,8 @@ public final class EyeManager {
         return any;
     }
 
-    private static boolean isItachiMangekyo(Eye eye) {
-        return eye.type == EyeType.MANGEKYO && "itachi".equals(eye.owner);
+    private static boolean isMangekyoOf(Eye eye, String owner) {
+        return eye.type == EyeType.MANGEKYO && owner.equals(eye.owner);
     }
 
     public static void forget(ServerPlayer player) {

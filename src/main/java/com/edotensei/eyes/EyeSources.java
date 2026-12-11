@@ -42,8 +42,8 @@ public final class EyeSources {
         // Hokages revividos/mortos do Edo Tensei que possuem Mangekyou
         // Obito (NPC do Uchiha Ultimate): Mangekyou do Obito nos dois olhos
         register("uchiha_ultimate:obito_npc", EyeType.MANGEKYO, "obito", true, true);
-        register("edotensei:madara", EyeType.MANGEKYO, "madara", true, true);
-        register("edotensei:shisui", EyeType.MANGEKYO, "shisui", true, true);
+        register("uchiha_ultimate:madara", EyeType.MANGEKYO, "madara", true, true);
+        register("uchiha_ultimate:shisui", EyeType.MANGEKYO, "shisui", true, true);
     }
 
     @Nullable

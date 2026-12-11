@@ -9,7 +9,6 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -18,9 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.ItemStack;
 
-@Mod(MangekyouAddon.MODID)
 public class MangekyouAddon {
-    public static final String MODID = "narutoto_mangekyou";
+    public static final String MODID = "uchiha_ultimate";
 
     /** Aba criativa do mod Narutoto (a mesma onde ficam Sharingan/Itachi/Byakugan Eyeball). */
     private static final ResourceKey<CreativeModeTab> NARUTOTO_TAB =

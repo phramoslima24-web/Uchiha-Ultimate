@@ -1,25 +1,27 @@
 package br.com.uchihaultimate.kamui;
 
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.mcreator.narutoto.network.NarutotoModVariables.PlayerVariables;
 
-/**
- * Regras do Kamui usadas pelos mixins nos procedimentos ORIGINAIS do Narutoto (nada foi reescrito). O original so deixa
- * usar o Kamui na forma 2 do Sharingan e, no clique do Kamui, exige o dono "obito". Aqui qualquer Mangekyou ativo
- * (forma 2, Eterno ou Rinnegan), de qualquer dono (Madara, Itachi, Shisui, Sasuke ou Obito), conta como apto.
- * Os mixins so alteram o que o procedimento LE; o valor salvo do jogador nunca e modificado, entao olhos mistos e os
- * poderes de cada Mangekyou nao se sobrescrevem.
- */
+/** Kamui so e liberado depois do desbloqueio permanente do Mangekyou Eterno. */
 public final class KamuiRules {
     private KamuiRules() {}
+    private static final Map<PlayerVariables, Boolean> EMS = new WeakHashMap<>();
 
-    /** Forma do Sharingan vista pelo Kamui: 2 para qualquer forma Mangekyou ou maior; as demais ficam como estao. */
-    public static double kamuiForm(PlayerVariables vars) {
-        double form = vars.if_sharigan;
-        return form >= 2.0D ? 2.0D : form;
+    public static synchronized void update(PlayerVariables vars, boolean unlocked) {
+        if (vars != null) EMS.put(vars, unlocked);
     }
-
-    /** Dono do Mangekyou visto pelo Kamui: "obito" sempre que o Mangekyou esta ativo. */
+    private static synchronized boolean hasEms(PlayerVariables vars) {
+        if (vars == null) return false;
+        // Mantem o Kamui nativo do proprio Obito; todos os EMS tambem recebem o Kamui.
+        return Boolean.TRUE.equals(EMS.get(vars))
+                || (vars.if_sharigan >= 2.0D && "obito".equalsIgnoreCase(vars.mangekyo_owner));
+    }
+    public static double kamuiForm(PlayerVariables vars) {
+        return hasEms(vars) ? 2.0D : vars.if_sharigan;
+    }
     public static String kamuiOwner(PlayerVariables vars) {
-        return vars.if_sharigan >= 2.0D ? "obito" : vars.mangekyo_owner;
+        return hasEms(vars) ? "obito" : vars.mangekyo_owner;
     }
 }

@@ -83,6 +83,8 @@ public final class EyeEvents {
     /** /olhos status | /olhos definir <jogador> <esquerdo|direito> <normal|removido|byakugan|sharingan|mangekyo|eternal|rinnegan> [dono] */
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("dojutsus")
+                .executes(ctx -> collection(ctx.getSource(), ctx.getSource().getPlayerOrException())));
         event.getDispatcher().register(Commands.literal("olhos")
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.literal("status")
@@ -102,6 +104,23 @@ public final class EyeEvents {
                                                         .executes(ctx -> define(ctx.getSource(), EntityArgument.getPlayer(ctx, "jogador"),
                                                                 StringArgumentType.getString(ctx, "lado"), StringArgumentType.getString(ctx, "tipo"),
                                                                 StringArgumentType.getString(ctx, "dono")))))))));
+    }
+
+
+    private static int collection(CommandSourceStack source, ServerPlayer player) {
+        PlayerEyes eyes = PlayerEyes.load(player);
+        java.util.List<String> collected = new java.util.ArrayList<>();
+        if (eyes.mangekyouCollection != null && !eyes.mangekyouCollection.isBlank()) {
+            for (String id : eyes.mangekyouCollection.split(",")) {
+                if (!id.isBlank()) collected.add(Component.translatable("owner.edotensei." + id).getString());
+            }
+        }
+        String list = collected.isEmpty() ? "Nenhum Mangekyou registrado" : String.join(", ", collected);
+        String status = "Coleção de Dojutsus: " + list
+                + " | EMS: " + (eyes.eternalUnlocked ? "desbloqueado" : "bloqueado")
+                + " | Rinne Sharingan: " + (eyes.rinneUnlocked ? "desbloqueado" : "bloqueado");
+        source.sendSuccess(() -> Component.literal(status), false);
+        return 1;
     }
 
     private static int status(CommandSourceStack source, ServerPlayer target) {

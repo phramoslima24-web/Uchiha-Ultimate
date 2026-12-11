@@ -46,6 +46,10 @@ public final class PlayerEyes {
     public boolean mangekyouRolled;
     /** Dono sorteado no primeiro despertar (vazio ate o sorteio acontecer). */
     public String mangekyouOrigin = "";
+    /** Ultimo resultado do sorteio, usado para impedir repeticao ao despertar novamente. */
+    public String previousMangekyouOrigin = "";
+    /** Colecao permanente dos cinco Mangekyous obtidos (CSV: madara,itachi,shisui,sasuke,obito). */
+    public String mangekyouCollection = "";
 
     public Eye get(EyeSide side) {
         return side == EyeSide.LEFT ? left : right;
@@ -90,6 +94,8 @@ public final class PlayerEyes {
         c.eternalUnlocked = eternalUnlocked;
         c.mangekyouRolled = mangekyouRolled;
         c.mangekyouOrigin = mangekyouOrigin;
+        c.previousMangekyouOrigin = previousMangekyouOrigin;
+        c.mangekyouCollection = mangekyouCollection;
         return c;
     }
 
@@ -111,6 +117,8 @@ public final class PlayerEyes {
         tag.putBoolean("EternalUnlocked", eternalUnlocked);
         tag.putBoolean("MkRolled", mangekyouRolled);
         tag.putString("MkOrigin", mangekyouOrigin);
+        tag.putString("MkPrevious", previousMangekyouOrigin);
+        tag.putString("MkCollection", mangekyouCollection);
         return tag;
     }
 
@@ -133,6 +141,8 @@ public final class PlayerEyes {
         eyes.eternalUnlocked = tag.getBoolean("EternalUnlocked");
         eyes.mangekyouRolled = tag.getBoolean("MkRolled");
         eyes.mangekyouOrigin = tag.getString("MkOrigin");
+        eyes.previousMangekyouOrigin = tag.getString("MkPrevious");
+        eyes.mangekyouCollection = tag.getString("MkCollection");
         return eyes;
     }
 

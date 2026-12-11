@@ -2,13 +2,11 @@ package com.edotensei;
 
 import com.edotensei.network.ModNetwork;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
-@Mod(EdoTenseiAddon.MODID)
 public class EdoTenseiAddon {
-    public static final String MODID = "edotensei";
+    public static final String MODID = "uchiha_ultimate";
 
     public EdoTenseiAddon() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();

@@ -13,6 +13,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import com.narutotoaddon.mangekyou.ModItems;
 import net.minecraftforge.fml.ModList;
 
 /**
@@ -26,7 +28,7 @@ import net.minecraftforge.fml.ModList;
 public final class MangekyouBridge {
     private MangekyouBridge() {}
 
-    public static final String MOD_ID = "narutoto_mangekyou";
+    public static final String MOD_ID = "uchiha_ultimate";
 
     private static final String IMPLANTS_CLASS = "com.narutotoaddon.mangekyou.Implants";
     private static final String IMPLANT_CLASS = "com.narutotoaddon.mangekyou.Implant";
@@ -158,25 +160,27 @@ public final class MangekyouBridge {
 
     // ------------------------------------------------------------------ sincronizacao
 
-    /** Tudo que precisa ter sido instalado ao menos uma vez para liberar o Rinne Sharingan. */
-    private static final List<String> RINNE_REQUIREMENTS = List.of("itachi", "shisui", "madara", "sasuke", "obito", "rinnegan");
+    /** Os cinco Mangekyous devem ter sido obtidos ao menos uma vez para liberar o Rinne Sharingan vermelho. */
+    private static final List<String> RINNE_REQUIREMENTS = List.of("itachi", "shisui", "madara", "sasuke", "obito");
 
     /**
      * Poderes PERMANENTES: instalou um olho Mangekyou (Itachi / Shisui / Madara / Sasuke) uma vez e o implante do
      * Mangekyou, com todas as habilidades, fica para sempre, mesmo retirando o olho. O mesmo registro libera o Rinne
-     * Sharingan quando todos os olhos (os 4 Mangekyous, Byakugan e Rinnegan) ja foram instalados alguma vez.
+     * Sharingan quando todos os cinco Mangekyous ja foram obtidos alguma vez.
      * Cegueira do Mangekyou: enquanto cego, nao entram implantes novos (regra dele); quem cura e {@link #onInstalled}.
      */
     public static void sync(ServerPlayer player, PlayerEyes eyes) {
         if (!isLoaded() || !resolve()) return;
+        CompoundTag data = player.getPersistentData();
         Set<String> ever = new LinkedHashSet<>(parse(eyes.everEyes));
         boolean changed = false;
+        // Migra para a colecao central os implantes permanentes que ja estavam salvos no addon antigo.
+        for (String id : parse(data.getString(TAG_EYES))) if (OWNERS.contains(id) && ever.add(id)) changed = true;
         for (String id : desired(eyes)) if (ever.add(id)) changed = true;
         if (!eyes.mangekyouOrigin.isEmpty() && ever.add(eyes.mangekyouOrigin)) changed = true; // sorteio do 1o despertar
         if (eyes.has(EyeType.BYAKUGAN) && ever.add("byakugan")) changed = true;
         if (eyes.has(EyeType.RINNEGAN) && ever.add("rinnegan")) changed = true;
 
-        CompoundTag data = player.getPersistentData();
         boolean blind = (data.getInt(TAG_BLIND_MASK) & 3) != 0;
         if (!blind) {
             List<String> current = parse(data.getString(TAG_EYES));
@@ -193,6 +197,8 @@ public final class MangekyouBridge {
                     eyes.rinneUnlocked = true;
                     changed = true;
                     addQuietly(player, "rinne", true);
+                    ItemStack reward = new ItemStack(ModItems.RINNE_SHARINGAN.get());
+                    if (!player.getInventory().add(reward)) player.drop(reward, false);
                     player.sendSystemMessage(Component.translatable("message.edotensei.rinne_unlocked"));
                 } else if (!current.contains("rinne")) {
                     addQuietly(player, "rinne", false);
@@ -216,6 +222,7 @@ public final class MangekyouBridge {
         // Qualquer Sharingan cura (nao importa o personagem). Um Sharingan comum, sem Mangekyou, refaz o sorteio
         // do proximo despertar do Mangekyou.
         if (incoming.type == EyeType.SHARINGAN) {
+            if (!eyes.mangekyouOrigin.isEmpty()) eyes.previousMangekyouOrigin = eyes.mangekyouOrigin;
             eyes.mangekyouRolled = false;
             eyes.mangekyouOrigin = "";
             eyes.save(player);
