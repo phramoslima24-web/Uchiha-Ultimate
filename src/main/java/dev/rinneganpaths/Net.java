@@ -12,7 +12,7 @@ import java.util.function.Supplier;
 public final class Net {
     private static final String VERSION = "1";
     public static final SimpleChannel CH = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(RinneganPaths.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
+            new ResourceLocation(RinneganPaths.MODID, "rinnegan_paths"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     private Net() {}
 

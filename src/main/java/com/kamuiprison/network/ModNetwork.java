@@ -12,7 +12,7 @@ public final class ModNetwork {
     private static final String PROTOCOL = "1";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(KamuiPrisonMod.MOD_ID, "main"),
+            new ResourceLocation(KamuiPrisonMod.MOD_ID, "kamui_prison"),
             () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
     private static int nextId = 0;

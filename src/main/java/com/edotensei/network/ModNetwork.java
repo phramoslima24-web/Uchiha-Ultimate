@@ -13,7 +13,7 @@ public final class ModNetwork {
     private static final String PROTOCOL = "2";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(EdoTenseiAddon.MODID, "main"),
+            new ResourceLocation(EdoTenseiAddon.MODID, "edo_tensei"),
             () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
     public static void init() {

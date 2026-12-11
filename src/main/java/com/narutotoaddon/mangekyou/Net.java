@@ -8,7 +8,7 @@ public final class Net {
     private static final String VERSION = "2";
 
     public static final SimpleChannel CH = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(MangekyouAddon.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
+            new ResourceLocation(MangekyouAddon.MODID, "mangekyou"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     private Net() {}
 

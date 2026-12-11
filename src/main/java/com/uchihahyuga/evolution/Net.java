@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 public final class Net {
     private static final String PROTOCOL = "1";
     public static final SimpleChannel CH = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(UheMod.MODID, "main"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
+            new ResourceLocation(UheMod.MODID, "uhe"), () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
 
     private Net() {}
 
