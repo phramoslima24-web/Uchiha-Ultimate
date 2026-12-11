@@ -19,3 +19,9 @@ O JAR do Narutoto fica em `libs/` e é usado só para compilar (`compileOnly`), 
 
 ## Esta versão NÃO foi compilada nem testada no jogo
 Todo o código foi escrito e revisado estaticamente. Veja "Estado" abaixo.
+
+## Instalação — importante
+Remova da pasta `mods` o `edotensei-1.1.0.jar` (Edo Tensei antigo) e qualquer JAR antigo de Extração de Olhos, Mangekyou ou Obito.
+O Uchiha Ultimate já contém o Edo Tensei completo (Hashirama, Tobirama, Hiruzen, **Madara** e **Shisui**, seringa, papel e pergaminho)
+com o mesmo ID `edotensei`; deixar os dois causa o erro "Found duplicate mods".
+Madara e Shisui agora não largam o implante direto ao morrer: os olhos deles só saem pela Extração de Olhos.

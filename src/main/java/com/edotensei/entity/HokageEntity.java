@@ -62,9 +62,10 @@ public class HokageEntity extends PathfinderMob {
         /** Hiruzen: nao larga nada. */
         HIRUZEN("hiruzen",     140.0F, 10.0F, 0.33D, 6.0D,  0xF2F2F2, 0xB02A2A, false, null),
         /** Madara: ataca qualquer jogador por conta propria. Larga o Mangekyou dele. */
-        MADARA("madara",       400.0F, 24.0F, 0.38D, 12.0D, 0x1A1A1A, 0xA02020, true,  "narutoto_mangekyou:mangekyou_madara"),
+        // Madara e Shisui NAO largam mais o implante direto: os olhos so saem pela Extracao de Olhos (Uchiha Ultimate)
+        MADARA("madara",       400.0F, 24.0F, 0.38D, 12.0D, 0x1A1A1A, 0xA02020, true,  null),
         /** Shisui: so ataca se for atacado. Larga o Mangekyou dele. */
-        SHISUI("shisui",       300.0F, 20.0F, 0.42D, 8.0D,  0x2B2B3A, 0xC02020, false, "narutoto_mangekyou:mangekyou_shisui");
+        SHISUI("shisui",       300.0F, 20.0F, 0.42D, 8.0D,  0x2B2B3A, 0xC02020, false, null);
 
         public final String id;
         public final float health;
