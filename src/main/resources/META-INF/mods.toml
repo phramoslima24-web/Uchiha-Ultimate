@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="uchiha_ultimate"
+version="${file.jarVersion}"
+displayName="Uchiha Ultimate"
+description='''
+Uchiha Ultimate - addon independente para o Narutoto 0.4.1. Sistema central de olhos (esquerdo/direito, historico, Mangekyou aleatorio, Mangekyou Eterno, Rinnegan e Rinne Sharingan), extracao e transplante de olhos, olhos mistos e as habilidades do Mangekyou (Izanagi, Izanami, Susanoo, Amaterasu...). Oferece uma API estavel para os proximos addons.
+'''
+
+[[dependencies.uchiha_ultimate]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.uchiha_ultimate]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.uchiha_ultimate]]
+    modId="narutoto"
+    mandatory=true
+    versionRange="[0.4.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.uchiha_ultimate]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[4.2,)"
+    ordering="NONE"
+    side="BOTH"
